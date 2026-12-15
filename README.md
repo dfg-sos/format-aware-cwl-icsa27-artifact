@@ -17,8 +17,15 @@ This artifact references the involved software components of our architecture an
 | EDAM Ontology | [edamontology/edamontology@1.25](https://github.com/edamontology/edamontology/tree/1.25) | 1.25 | Format classes for bioinformatics |
 | Sympolis Workflow | [dfg-sos/sympolis@v1.2.0](https://github.com/dfg-sos/sympolis/tree/v1.2.0) | v1.2.0 | EO workflow used in RQ2(a) |
 
-Installation and a first example: [`INSTALL.md`](INSTALL.md).
+## Documentation
 
+| File | Content |
+|---|---|
+| [`INSTALL.md`](INSTALL.md) | installation, first examples with expected output, tables and figures from the committed results |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | how the components work together, overview of their source code |
+| [`REUSE.md`](REUSE.md) | checking your own workflow, adding scenarios, formats and domains, measuring other workflows |
+| [`scenarios/README.md`](scenarios/README.md) | RQ1: the fault-injection scenarios, their results and how to rerun them |
+| [`bench/README.md`](bench/README.md) | RQ2 and RQ3: workloads, procedure, environment; on Slurm: [`bench/hpc/README.md`](bench/hpc/README.md) |
 
 # Evaluation
 The evaluation follows the research questions presented in the paper.
