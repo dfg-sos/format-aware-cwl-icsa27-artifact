@@ -1,7 +1,7 @@
 # Copies any file and declares the result GeoTIFF without looking at it (the label-stamping gap).
 cwlVersion: v1.2
 $namespaces: {eo: "https://dfg-sos.github.io/ontologies/eo-formats#", sos: "https://dfg-sos.github.io/ontologies/cwl#"}
-$schemas: [https://dfg-sos.github.io/ontologies/eo-formats.owl]
+$schemas: [https://dfg-sos.github.io/ontologies/releases/eo-formats/1.0.0/eo-formats.owl]
 class: CommandLineTool
 baseCommand: cp
 arguments: [$(inputs.src.path), $(inputs.name)]

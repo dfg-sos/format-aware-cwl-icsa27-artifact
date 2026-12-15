@@ -2,7 +2,7 @@
 # The service answers 400 "not supported" -> UNCERTAIN: a warning by default, a failure with --format-uncertain fail.
 cwlVersion: v1.2
 $namespaces: {eo: "https://dfg-sos.github.io/ontologies/eo-formats#"}
-$schemas: [https://dfg-sos.github.io/ontologies/eo-formats.owl]
+$schemas: [https://dfg-sos.github.io/ontologies/releases/eo-formats/1.0.0/eo-formats.owl]
 class: CommandLineTool
 baseCommand: [sh, -c, 'printf x > out.wkb']
 inputs: []

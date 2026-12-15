@@ -43,7 +43,7 @@ FORMATS = {
 DRIVERS = {"shapefile": "ESRI Shapefile", "geopackage": "GPKG"}
 NAMESPACES = {"eo": EO, "edam": EDAM}
 
-ONTOLOGY = "https://dfg-sos.github.io/ontologies/eo-formats.owl"
+ONTOLOGY = "https://dfg-sos.github.io/ontologies/releases/eo-formats/1.0.0/eo-formats.owl"
 EDAM_ONTOLOGY = "http://edamontology.org/EDAM_1.25.owl"
 HEADERS = {
     "eo": """cwlVersion: v1.2

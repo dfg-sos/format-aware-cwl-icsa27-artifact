@@ -2,7 +2,7 @@
 # go through DockerCommandLineJob (staged container paths, host paths via the pathmapper).
 cwlVersion: v1.2
 $namespaces: {eo: "https://dfg-sos.github.io/ontologies/eo-formats#", sos: "https://dfg-sos.github.io/ontologies/cwl#"}
-$schemas: [https://dfg-sos.github.io/ontologies/eo-formats.owl]
+$schemas: [https://dfg-sos.github.io/ontologies/releases/eo-formats/1.0.0/eo-formats.owl]
 class: Workflow
 hints:
   DockerRequirement: {dockerPull: "alpine:3.20"}

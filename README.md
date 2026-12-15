@@ -83,7 +83,10 @@ All experiments run the service from the image `ghcr.io/dfg-sos/file-format-serv
 ([`Dockerfile`](plugins/format-validator-bio/Dockerfile)).
 
 `env.txt` in each result directory records the runner commit the run used, the service image, the ontology and the
-container checksums. Further versions per environment: [`scenarios/README.md`](scenarios/README.md#environment),
+container checksums. The workflows load the EO vocabulary from its release
+`https://dfg-sos.github.io/ontologies/releases/eo-formats/1.0.0/eo-formats.owl`, the version all runs used, so later
+versions of the vocabulary do not change the results. (The RQ1 runs loaded the latest `eo-formats.owl`, which was
+1.0.0 at the time.) Further versions per environment: [`scenarios/README.md`](scenarios/README.md#environment),
 [`bench/README.md`](bench/README.md#environment).
 
 **Names:** the paper's `format-aware cwl runner` is the package `format-aware-cwl-runner` (v0.2.0) in the repository

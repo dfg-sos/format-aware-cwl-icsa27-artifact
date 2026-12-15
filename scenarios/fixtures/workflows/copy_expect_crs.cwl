@@ -1,7 +1,7 @@
 # F4.1: output declares expected CRS EPSG:3857; the raster is EPSG:4326 -> fails in metadata and content mode.
 cwlVersion: v1.2
 $namespaces: {eo: "https://dfg-sos.github.io/ontologies/eo-formats#", sos: "https://dfg-sos.github.io/ontologies/cwl#"}
-$schemas: [https://dfg-sos.github.io/ontologies/eo-formats.owl]
+$schemas: [https://dfg-sos.github.io/ontologies/releases/eo-formats/1.0.0/eo-formats.owl]
 class: CommandLineTool
 baseCommand: cp
 arguments: [$(inputs.src.path), out.tif]
