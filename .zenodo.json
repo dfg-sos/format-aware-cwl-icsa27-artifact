@@ -1,0 +1,25 @@
+{
+  "title": "Artifact: Enforcing File Property Constraints in Scientific Workflows: An Ontology-Driven Architecture (ICSA SAIP 2027)",
+  "upload_type": "software",
+  "description": "<p>Artifact of the ICSA SAIP 2027 paper <em>Enforcing File Property Constraints in Scientific Workflows: An Ontology-Driven Architecture</em>. It references the software components of the architecture (format-aware CWL runner, file format service, file format validator and its plug-ins, EO format ontology) at the versions evaluated, and contains the scripts, workflows, data and raw results to reproduce the paper's evaluation: the 33 fault-injection scenarios of RQ1, the overhead measurements of RQ2 and RQ3 on an HPC node, and every table and figure of the evaluation. Installation: INSTALL.md; how to reproduce each table and figure: README.md.</p>",
+  "creators": [
+    {"name": "Gruber, Lorenz", "affiliation": "University of Würzburg", "orcid": "0009-0004-4343-6864"},
+    {"name": "Dingel, David", "affiliation": "University of Würzburg; German Aerospace Center (DLR)", "orcid": "0009-0009-6684-682X"},
+    {"name": "Bauer, André", "affiliation": "University of Chicago", "orcid": "0000-0002-5582-8812"},
+    {"name": "Colonnelli, Iacopo", "affiliation": "University of Turin", "orcid": "0000-0001-9290-2017"},
+    {"name": "Wehner, Helena", "affiliation": "University of Würzburg; German Aerospace Center (DLR)", "orcid": "0000-0001-8885-8877"},
+    {"name": "Crusoe, Michael R.", "affiliation": "Common Workflow Language Project", "orcid": "0000-0002-2961-9670"},
+    {"name": "Kuenzer, Claudia", "affiliation": "University of Würzburg; German Aerospace Center (DLR)"},
+    {"name": "Kounev, Samuel", "affiliation": "University of Würzburg", "orcid": "0000-0001-9742-2063"}
+  ],
+  "keywords": [
+    "scientific workflows",
+    "constraint validation",
+    "software architecture",
+    "file format validation",
+    "eScience",
+    "Common Workflow Language",
+    "Earth Observation"
+  ],
+  "license": "MIT"
+}

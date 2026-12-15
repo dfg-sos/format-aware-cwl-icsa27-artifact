@@ -1,6 +1,6 @@
 [project]
 name = "format-aware-cwl-icsa27-artifact"
-version = "1.0.0"
+version = "1.1.0"
 description = "Evaluation artifact: format validation in CWL workflows with the SOS File Format Service (ICSA 2027)"
 readme = "README.md"
 license = "MIT"
