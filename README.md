@@ -79,6 +79,31 @@ Setup: [`INSTALL.md`](INSTALL.md).
 - **RQ2 and RQ3** (2–4 hours on one exclusive HPC node): [`bench/hpc/README.md`](bench/hpc/README.md); a quick local
   check of one copy chain: [`bench/README.md`](bench/README.md#local-check)
 
+RQ2 and RQ3 cannot be repeated on a laptop: their timings come from an exclusive HPC node and depend on the machine.
+They can be checked from the committed raw results (every run, with its console and timing logs and the environment
+in `env.txt`), from which the commands below regenerate every table, figure and number of the paper, and on a
+smaller scale with the local check of one copy chain.
+
+### Paper tables, figures and numbers
+
+Numbering as in the accepted paper. Each command reads the committed results and takes seconds; the output appears in
+the directory given with `--out` (default: the committed file), or on the console. To rerun the experiments
+themselves, use the setups linked above.
+
+| Paper | Content | Command | Output | Raw data |
+|---|---|---|---|---|
+| Table I, Fig. 1 | constraint classification, architecture | none (conceptual); see [`ARCHITECTURE.md`](ARCHITECTURE.md) | | |
+| Table II (Sec. V-C) | injected faults per mode, RQ1 | `uv run python scenarios/tables.py --results scenarios/results --out /tmp/stats` | `scenarios/stats/scenarios.tex` | `scenarios/results/` |
+| Sec. V-C, text | 33 scenarios: 20 EO, 12 Bio, 1 N/A | as Table II; one row per scenario in `scenarios/results/summary.csv` | [`scenarios/README.md`](scenarios/README.md#results) | `scenarios/scenarios.yml` |
+| Fig. 2 (Sec. V-D) | validation latency by mode and file size, RQ2(b), RQ3 | `uv run --group plots python bench/plot.py --out /tmp/figures` | `bench/figures/validation_latency_by_size.pdf` | `bench/results/copy-chain-*MB/rq2-*` |
+| Sec. V-D, text | abstract formats add less than 1 %, RQ2(c) | `uv run python bench/abstract_label_overhead.py --out /tmp/stats` | `bench/stats/abstract_label_overhead.csv` | `bench/results/copy-chain-*MB/rq3-*` |
+| Fig. 3 (Sec. V-E) | Sympolis: cumulative task and validation time, RQ2(a) | as Fig. 2 | `bench/figures/validation_latency_sympolis.pdf` | `bench/results/sympolis/` |
+| Table III (Sec. V-E) | Sympolis time to result per mode, RQ2(a), RQ3 | `uv run python bench/sympolis_overhead.py --out /tmp/stats` | `bench/stats/sympolis_overhead.tex` | `bench/results/sympolis/` |
+| Sec. V-E, text | 899 checks, 264 unchecked Files, 3,957 MB per run | columns `checks`, `skips` and `bytes_checked`, the same in every validated run | `bench/results/sympolis/rq1-sympolis/runs.csv` | as Table III |
+| Sec. V-E, text | CRS scenario: 2,863 instead of 1,106 clusters | recorded during the run by `bench/crs_scenario.py count` on the outputs of the first repetition; the outputs themselves are not in the artifact | `bench/results/crs/crs-clusters.txt` | `bench/results/crs/` |
+| Sec. V-E, text | CRS scenario: stopped after about 2.7 s (19 ms `local`, 170 ms `upload`) instead of 120 s | `uv run python bench/crs_scenario.py summary` | console | `bench/results/crs/crs-utm/runs.csv` |
+| Abstract, Sec. VII | 2.5 % for `metadata-local`; 0.3 %, 84–91 % | as Table III | | |
+
 ## Versions
 
 | Software | Version |
