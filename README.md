@@ -17,6 +17,8 @@ This artifact references the involved software components of our architecture an
 | EDAM Ontology | [edamontology/edamontology@1.25](https://github.com/edamontology/edamontology/tree/1.25) | 1.25 | Format classes for bioinformatics |
 | Sympolis Workflow | [dfg-sos/sympolis@v1.2.0](https://github.com/dfg-sos/sympolis/tree/v1.2.0) | v1.2.0 | EO workflow used in RQ2(a) |
 
+Installation and a first example: [`INSTALL.md`](INSTALL.md).
+
 
 # Evaluation
 The evaluation follows the research questions presented in the paper.
@@ -63,6 +65,9 @@ Validation runs on the inputs and outputs of every step (`--format-check both`).
 
 ## Reproduce
 
+Setup: [`INSTALL.md`](INSTALL.md).
+
+- **Tables and figures from the committed results** (under a minute, no Docker): [`INSTALL.md`](INSTALL.md#basic-usage)
 - **RQ1** (about 15 minutes, any Linux machine with Docker): [`scenarios/README.md`](scenarios/README.md#reproduce)
 - **RQ2 and RQ3** (2–4 hours on one exclusive HPC node): [`bench/hpc/README.md`](bench/hpc/README.md); a quick local
   check of one copy chain: [`bench/README.md`](bench/README.md#local-check)
