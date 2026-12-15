@@ -1,6 +1,6 @@
 # format-validator-bio
 
-Demo plugin for [format-validator](https://github.com/dfg-sos/file-format-validator) that adds FASTA ([EDAM format_1929](http://edamontology.org/format_1929)) and FASTQ ([EDAM format_1930](http://edamontology.org/format_1930)) validators without changing the core. It is discovered through the `format_validator.validators` entry point declared in [pyproject.toml](pyproject.toml).
+Demo plugin for [format-validator](https://github.com/dfg-sos/file-format-validator/tree/v0.5.0) that adds FASTA ([EDAM format_1929](http://edamontology.org/format_1929)) and FASTQ ([EDAM format_1930](http://edamontology.org/format_1930)) validators without changing the core. It is discovered through the `format_validator.validators` entry point declared in [pyproject.toml](pyproject.toml).
 
 ## Why it is in this artifact
 

@@ -8,14 +8,14 @@ This artifact references the involved software components of our architecture an
 
 | Component | Repository | Version | Role |
 |---|---|---|---|
-| Format-Aware CWL Runner | [dfg-sos/file-format-aware-cwl-runner](https://github.com/dfg-sos/file-format-aware-cwl-runner) | v0.2.0 | Design-time linter (`cwl-format-lint`) and runtime extension of cwltool (`cwl-format-aware-runner`) |
-| File Format Service | [dfg-sos/file-format-service](https://github.com/dfg-sos/file-format-service) | v0.4.0 | Service the runner and linter call to check format compatibility and validate files |
-| File Format Validator (Base) | [dfg-sos/file-format-validator](https://github.com/dfg-sos/file-format-validator) | v0.5.0 | Validator core; defines no formats, loads validator plug-ins |
-| EO Validator Plugin | [dfg-sos/file-format-validator](https://github.com/dfg-sos/file-format-validator) (`plugins/eo`) | 0.1.0 | EO format validators as a plug-in |
+| Format-Aware CWL Runner | [dfg-sos/sos-cwl-runner@v0.2.0](https://github.com/dfg-sos/sos-cwl-runner/tree/v0.2.0) | v0.2.0 | Design-time linter (`cwl-format-lint`) and runtime extension of cwltool (`cwl-format-aware-runner`) |
+| File Format Service | [dfg-sos/file-format-service@v0.4.0](https://github.com/dfg-sos/file-format-service/tree/v0.4.0) | v0.4.0 | Service the runner and linter call to check format compatibility and validate files |
+| File Format Validator (Base) | [dfg-sos/file-format-validator@v0.5.0](https://github.com/dfg-sos/file-format-validator/tree/v0.5.0) | v0.5.0 | Validator core; defines no formats, loads validator plug-ins |
+| EO Validator Plugin | [dfg-sos/file-format-validator@v0.5.0, `plugins/eo`](https://github.com/dfg-sos/file-format-validator/tree/v0.5.0/plugins/eo) | 0.1.0 | EO format validators as a plug-in |
 | Bioinformatics Validator Plugin | [`plugins/format-validator-bio`](plugins/format-validator-bio/README.md) (this artifact) | 0.4.0 | FASTA/FASTQ validators as a plug-in |
-| EO Format & Metadata Ontology | [dfg-sos/ontologies](https://github.com/dfg-sos/ontologies) | 1.0.0 | Format classes and their hierarchy for EO |
-| EDAM Ontology | [edamontology/edamontology](https://github.com/edamontology/edamontology) | 1.25 | Format classes for bioinformatics |
-| Sympolis Workflow | [dfg-sos/sympolis](https://github.com/dfg-sos/sympolis) | v1.2.0 | EO workflow used in RQ2(a) |
+| EO Format & Metadata Ontology | [dfg-sos/ontologies@v1.0.0](https://github.com/dfg-sos/ontologies/tree/v1.0.0); releases [eo-formats 1.0.0](https://dfg-sos.github.io/ontologies/releases/eo-formats/1.0.0/), [cwl 1.0.0](https://dfg-sos.github.io/ontologies/releases/cwl/1.0.0/cwl.owl) | 1.0.0 | Format classes and their hierarchy for EO (`eo:`); the port fields `sos:expectedCRS` and `sos:expectedGeometryType` (`cwl` vocabulary, namespace `https://dfg-sos.github.io/ontologies/cwl#`) |
+| EDAM Ontology | [edamontology/edamontology@1.25](https://github.com/edamontology/edamontology/tree/1.25) | 1.25 | Format classes for bioinformatics |
+| Sympolis Workflow | [dfg-sos/sympolis@v1.2.0](https://github.com/dfg-sos/sympolis/tree/v1.2.0) | v1.2.0 | EO workflow used in RQ2(a) |
 
 
 # Evaluation
