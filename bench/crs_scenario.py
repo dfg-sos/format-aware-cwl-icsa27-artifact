@@ -3,12 +3,15 @@
     python bench/crs_scenario.py annotate <sympolis dir> [--crs EPSG:4326]
     python bench/crs_scenario.py reproject <in.gpkg> <out.gpkg> [--crs EPSG:32736]
     python bench/crs_scenario.py count <file.gpkg>...
+    python bench/crs_scenario.py summary [bench/results/crs/crs-utm/runs.csv]
 
 annotate: adds `sos:expectedCRS` to every vector File port (`eo:GeoPackage`, `eo:Shapefile`) of the
   workflow and its tools, on the line after the port's `format`, so `metadata` and `content` check the
   CRS at the inputs and outputs of every step. Files without the `sos` namespace get it. Idempotent.
 reproject: writes the input reprojected to another CRS (as `ogr2ogr -t_srs`), the same features and attributes.
 count: prints the feature count of each file (one feature per settlement cluster in Sympolis' output).
+summary: per variant of a `crs` set, the median wall time, the median round trip of all checks (`check_ms`), the
+  number of checks and the exit codes of the measured runs: where `metadata` and `content` stop the run.
 """
 
 from __future__ import annotations
@@ -81,6 +84,25 @@ def count(files: list[Path]) -> None:
             print(f"{f}: {len(src)} features, {src.crs}")
 
 
+def summary(runs_csv: Path) -> None:
+    import csv
+    import statistics
+
+    variants: dict[str, list[dict[str, str]]] = {}
+    for row in csv.DictReader(runs_csv.open()):
+        if int(row["rep"]) >= 0:  # rep -1 is the warmup
+            name = row["mode"] if row["transfer"] == "-" else f"{row['mode']}-{row['transfer']}"
+            variants.setdefault(name, []).append(row)
+    print("| Variant | Runs | Wall time, median (s) | Checks, median round trip (ms) | Checks | Exit codes |")
+    print("|---|---|---|---|---|---|")
+    for name, rows in variants.items():
+        wall = statistics.median(float(r["wall_ms"]) for r in rows) / 1000
+        check = statistics.median(float(r["check_ms"]) for r in rows)
+        checks = ", ".join(sorted({r["checks"] for r in rows}))
+        exits = ", ".join(sorted({r["exit"] for r in rows}))
+        print(f"| {name} | {len(rows)} | {wall:.2f} | {check:.0f} | {checks} | {exits} |")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -93,11 +115,15 @@ def main() -> None:
     r.add_argument("--crs", default="EPSG:32736")
     c = sub.add_parser("count")
     c.add_argument("files", type=Path, nargs="+")
+    s = sub.add_parser("summary")
+    s.add_argument("runs_csv", type=Path, nargs="?", default=Path(__file__).parent / "results/crs/crs-utm/runs.csv")
     args = ap.parse_args()
     if args.cmd == "annotate":
         annotate(args.sympolis, args.crs)
     elif args.cmd == "reproject":
         reproject(args.src, args.dst, args.crs)
+    elif args.cmd == "summary":
+        summary(args.runs_csv)
     else:
         count(args.files)
 
