@@ -86,9 +86,12 @@ All experiments run the service from the image `ghcr.io/dfg-sos/file-format-serv
 container checksums. Further versions per environment: [`scenarios/README.md`](scenarios/README.md#environment),
 [`bench/README.md`](bench/README.md#environment).
 
-**Names:** the paper's `format-aware cwl runner` is the package `format-aware-cwl-runner` in the repository
-`file-format-aware-cwl-runner`; its
-commands are `cwl-format-lint` (linter) and `cwl-format-aware-runner` (runner).
+**Names:** the paper's `format-aware cwl runner` is the package `format-aware-cwl-runner` (v0.2.0) in the repository
+[`sos-cwl-runner`](https://github.com/dfg-sos/sos-cwl-runner/tree/v0.2.0); its commands are `cwl-format-lint` (linter)
+and `cwl-format-aware-runner` (runner). The repository was renamed twice: `env.txt` records its first name,
+`format-aware-cwl-runner`, then it was `file-format-aware-cwl-runner`. Old URLs redirect to `sos-cwl-runner`. Since
+v0.3.0, the runner also contains other extensions and is published as the package `sos-cwl-runner` (commands
+`sos-cwl-runner` and `sos-cwl-lint`); the artifact pins v0.2.0, with the names above.
 
 ## License
 
